@@ -202,7 +202,7 @@ html:not(.js) .tap{display:none}
       </div>
       <div class="g wide rv"><small>When</small><b>Thursday 31 December</b><p>8:30 PM till late. Countdown together at midnight.</p></div>
       <div class="g wide rv"><small>Where</small><b>Villa Zeinoun, Baabdat</b><p>In the Metn hills above Beirut. <a href="https://www.google.com/maps/dir/?api=1&destination=33.8811076,35.6651658&destination_place_id=ChIJ6Y55kvU5HxURnpVFkWdc89A" target="_blank" rel="noopener">Get directions</a></p></div>
-      <div class="g wide price rv"><small>Ticket</small><b>$100</b><p>Per person, everything included. Pay by Whish. <a href="#reserve">How to reserve</a></p></div>
+      <div class="g wide price rv"><small>Ticket</small><b>$100</b><p>Per person, everything included. Pay by Whish or WhatsApp us. <a href="#reserve">How to reserve</a></p></div>
       <div class="g wide rv"><small>Bring</small><b>A warm coat</b><p>Mountain nights are cold on the terrace.</p></div>
       <div class="g map rv"><iframe title="Map of Villa Zeinoun" src="https://maps.google.com/maps?q=Zeinoun%20Villa%20%4033.8811076,35.6651658&amp;ll=33.8811076,35.6651658&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="mapgo" href="https://www.google.com/maps/dir/?api=1&amp;destination=33.8811076,35.6651658&amp;destination_place_id=ChIJ6Y55kvU5HxURnpVFkWdc89A" target="_blank" rel="noopener">Open in Google Maps</a></div>
     </div>
@@ -343,6 +343,9 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 .total b{font:400 clamp(48px,7vw,70px)/1 "Bodoni Moda",serif;color:var(--blush);font-variant-numeric:lining-nums}
 .tnum{margin:26px 0 6px;font-size:14px;color:var(--mute)}
 .tnum strong{display:block;font:400 clamp(32px,4.6vw,44px)/1.1 "Bodoni Moda",serif;color:var(--ink);font-variant-numeric:lining-nums}
+.tkb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:20px}
+.tkb .btn{padding:14px 12px;white-space:nowrap}
+@media(max-width:380px){.tkb{grid-template-columns:minmax(0,1fr)}}
 #copied{min-height:22px;font-size:14px;color:var(--blush);margin-top:10px}
 @media(max-width:860px){.rs{grid-template-columns:minmax(0,1fr)}}
 </style>
@@ -353,7 +356,7 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
       <h2>Places are <em>limited</em></h2>
       <p class="mute" style="margin:14px 0 0;color:var(--mute)">Reserve early: the list closes when it's full.</p>
       <ol class="steps">
-        <li><div><b>Pay by Whish</b><p>$100 per person to the number on the ticket.</p></div></li>
+        <li><div><b>Pay by Whish or WhatsApp us</b><p>$100 per person by Whish, or message the same number on WhatsApp to book.</p></div></li>
         <li><div><b>Add your names</b><p>Write every guest's name in the Whish note.</p></div></li>
         <li><div><b>You're on the list</b><p>Whish sends your confirmation. See you on the 31st.</p></div></li>
       </ol>
@@ -361,8 +364,8 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
     <div class="ticket">
       <div class="tk-h">New Year's Eve · 31.12</div>
       <div class="total"><span>Per person</span><b>$100</b></div>
-      <div class="tnum">Whish number<strong>71 907 240</strong></div>
-      <button class="btn" id="copy" type="button" style="width:100%;margin-top:20px">Copy Whish number</button>
+      <div class="tnum">Whish and WhatsApp<strong>71 907 240</strong></div>
+      <div class="tkb"><button class="btn" id="copy" type="button">Copy number</button><a class="btn ghost" href="https://wa.me/96171907240?text=Hi%2C%20I%27d%20like%20to%20book%20for%20New%20Year%27s%20Eve." target="_blank" rel="noopener">WhatsApp</a></div>
       <div id="copied" aria-live="polite"></div>
     </div>
   </div>
