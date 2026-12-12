@@ -23,7 +23,7 @@
 <style>
 :root{color-scheme:dark;--bg:#0a0809;--ink:#fbf0f1;--mute:#b79ea6;--ruby:#c81e4a;--blush:#f6c3cd;--wine:#3a0c1d;--line:rgba(246,195,205,.16);--ease:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:70px}
+html{scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.65 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:400;line-height:1.02;margin:0}
 h2{font-size:clamp(42px,6.5vw,84px);letter-spacing:-.01em}
@@ -167,7 +167,7 @@ html{scroll-padding-bottom:var(--tb)}
 .g.map .mapgo{position:absolute;right:12px;bottom:12px;padding:10px 16px;border-radius:999px;background:var(--ruby);color:#fff;border:0;font-size:14px}
 .g.price b{font-size:clamp(44px,5vw,60px);color:var(--blush)}
 .inc{grid-column:1/-1;margin-bottom:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.it{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:20px 16px 18px;border:1px solid var(--line);border-radius:22px;background:#110c0f;text-align:center;transition:transform .3s var(--ease),border-color .3s ease,background-color .3s ease}
+.it{box-sizing:border-box;position:relative;padding:20px 16px 18px;border:1px solid var(--line);border-radius:22px;background:#110c0f;text-align:center;transition:transform .3s var(--ease),border-color .3s ease,background-color .3s ease}
 .it svg{width:40px;height:40px;stroke:var(--blush);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 10px}
 .it span{display:block;font:400 22px/1.1 "Bodoni Moda",serif;color:var(--ink)}
 .it em{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:8px}
@@ -190,13 +190,12 @@ html:not(.js) .tap{display:none}
   <div class="wrap">
     <p class="lbl rv">At a glance</p>
     <h2 class="rv">Everything in <em>one look</em></h2>
-    <p class="tap rv" style="text-align:left">Tap what's included for details</p>
     <div class="gl">
       <div class="inc">
-        <button class="it rv" type="button" aria-expanded="false"><svg viewBox="0 0 48 48"><path d="M6 32h36M9 32c2-8 8-12 15-12s13 4 15 12M24 20v-4M20 16h8"/></svg><span>Finger food</span><em>Hot and cold, passed around all evening.</em></button>
-        <button class="it rv" type="button" aria-expanded="false"><svg viewBox="0 0 48 48"><path d="M14 6h12l-1 13a5 5 0 0 1-10 0zM20 24v16M14 40h12M32 12h4M34 10v4M38 20h2"/></svg><span>Drinks</span><em>All night, with a glass raised at midnight.</em></button>
-        <button class="it rv" type="button" aria-expanded="false"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v6M41 24h-6"/></svg><span>DJ</span><em>From the first arrivals to long after midnight.</em></button>
-        <button class="it rv" type="button" aria-expanded="false"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="5"/><circle cx="24" cy="27" r="7"/><path d="M17 14l3-5h8l3 5M35 19h2"/></svg><span>Photobooth</span><em>The first pictures of 2027.</em></button>
+        <div class="it rv"><svg viewBox="0 0 48 48"><path d="M6 32h36M9 32c2-8 8-12 15-12s13 4 15 12M24 20v-4M20 16h8"/></svg><span>Finger food</span></div>
+        <div class="it rv"><svg viewBox="0 0 48 48"><path d="M14 6h12l-1 13a5 5 0 0 1-10 0zM20 24v16M14 40h12M32 12h4M34 10v4M38 20h2"/></svg><span>Drinks</span></div>
+        <div class="it rv"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v6M41 24h-6"/></svg><span>DJ</span></div>
+        <div class="it rv"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="5"/><circle cx="24" cy="27" r="7"/><path d="M17 14l3-5h8l3 5M35 19h2"/></svg><span>Photobooth</span></div>
       </div>
       <div class="g wide rv"><small>When</small><b>Thursday 31 December</b><p>8:30 PM till late. Countdown together at midnight.</p></div>
       <div class="g wide rv"><small>Where</small><b>Villa Zeinoun, Baabdat</b><p>In the Metn hills above Beirut. <a href="https://www.google.com/maps/dir/?api=1&destination=33.8811076,35.6651658&destination_place_id=ChIJ6Y55kvU5HxURnpVFkWdc89A" target="_blank" rel="noopener">Get directions</a></p></div>
@@ -604,7 +603,6 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
   const gl = $('glance');
   [...gl.querySelectorAll('.rv')].forEach((el, i) => { el.style.transitionDelay = (i * 0.06) + 's'; });
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { gl.classList.add('in'); ob.disconnect(); setTimeout(() => gl.querySelectorAll('.rv').forEach(el => { el.style.transitionDelay = ''; }), 1600); } }, {threshold: .15}).observe(gl);
-  gl.querySelectorAll('.it').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')));
 
   // Toolbar: highlight the section on screen
   const tbl = [...document.querySelectorAll('#tb a')];
