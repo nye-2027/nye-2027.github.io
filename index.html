@@ -169,7 +169,7 @@ html{scroll-padding-bottom:var(--tb)}
 .g.map.nomap .mapgo{position:static}
 .g.map .mapgo{position:absolute;right:12px;bottom:12px;padding:10px 16px;border-radius:999px;background:var(--ruby);color:#fff;border:0;font-size:14px}
 .g.price b{font-size:clamp(44px,5vw,60px);color:var(--blush)}
-.inc{grid-column:1/-1;margin-bottom:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.inc{grid-column:1/-1;margin-bottom:4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .it{box-sizing:border-box;position:relative;padding:20px 16px 18px;border:1px solid var(--line);border-radius:22px;background:#110c0f;text-align:center;transition:transform .3s var(--ease),border-color .3s ease,background-color .3s ease}
 .it svg{width:40px;height:40px;stroke:var(--blush);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 10px}
 .it span{display:block;font:400 22px/1.1 "Bodoni Moda",serif;color:var(--ink)}
@@ -186,7 +186,7 @@ html:not(.js) .tap{display:none}
 .js #glance.in .rv{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .js #glance.in .it svg *{animation:draw 1.2s var(--ease) both}
 @keyframes draw{from{stroke-dasharray:120;stroke-dashoffset:120}to{stroke-dasharray:120;stroke-dashoffset:0}}
-@media(max-width:860px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}.inc .it:last-child{grid-column:1/-1}}
 @media(max-width:420px){.g.wide{grid-column:1/-1}}
 </style>
 <section class="band" id="glance" aria-label="At a glance">
@@ -199,6 +199,7 @@ html:not(.js) .tap{display:none}
         <div class="it rv"><svg viewBox="0 0 48 48"><path d="M14 6h12l-1 13a5 5 0 0 1-10 0zM20 24v16M14 40h12M32 12h4M34 10v4M38 20h2"/></svg><span>Premium drinks</span></div>
         <div class="it rv"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v6M41 24h-6"/></svg><span>DJ</span></div>
         <div class="it rv"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="5"/><circle cx="24" cy="27" r="7"/><path d="M17 14l3-5h8l3 5M35 19h2"/></svg><span>Photobooth</span></div>
+        <div class="it rv"><svg viewBox="0 0 48 48"><path d="M16 40L24 8l8 32zM12 40h24M24 8v-2M19 26h10M17.5 33h13M8 14l2 2M38 12l-2 3M40 24h-3M9 24h3"/></svg><span>Party favors</span></div>
       </div>
       <div class="g wide rv"><small>When</small><b>Thursday 31 December</b><p>8:30 PM till late. Countdown together at midnight.</p></div>
       <div class="g wide rv"><small>Where</small><b>Villa Zeinoun, Baabdat</b><p>In the Metn hills above Beirut. <a href="https://www.google.com/maps/dir/?api=1&destination=33.8811076,35.6651658&destination_place_id=ChIJ6Y55kvU5HxURnpVFkWdc89A" target="_blank" rel="noopener">Get directions</a></p></div>
@@ -260,7 +261,7 @@ html:not(.js) #ascent{height:auto}html:not(.js) .stage{position:relative;height:
 </section>
 
 <style>
-#night{height:330vh}
+#night{height:390vh}
 #night .stage{display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 50%,rgba(58,12,29,.35),transparent 70%)}
 .wd{position:absolute;left:0;right:0;top:50%;text-align:center;padding:0 24px;transform:translateY(-50%)}
 .wd h2{font-size:clamp(52px,14vw,190px);letter-spacing:-.02em;line-height:1.02}
@@ -283,8 +284,9 @@ html:not(.js) #night{height:auto}html:not(.js) #night .stage{height:auto;display
     <div class="wd"><h2><em>Drinks.</em></h2></div>
     <div class="wd"><h2>The <em>DJ.</em></h2><div class="eq" aria-hidden="true"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.45s"></i><i style="animation-delay:-.75s"></i><i style="animation-delay:-.2s"></i></div></div>
     <div class="wd"><h2>The <em>photobooth.</em></h2></div>
+    <div class="wd"><h2>Party <em>favors.</em></h2></div>
     <div class="flash" id="flash"></div>
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
