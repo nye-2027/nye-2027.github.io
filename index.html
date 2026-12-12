@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>New Year's Eve at Villa Zeinoun</title>
-<meta name="claude:search" content="A cinematic, scroll-driven party website for a New Year's Eve night at a mountain villa. It opens like a film, pushes in from distant city lights to a glowing villa on a ridge, reveals the finger food, drinks, DJ and photobooth one by one, counts down to midnight with fireworks as you scroll, then shows a French and Arabic menu and a Whish payment ticket. Near-black with wine, ruby and blush accents and an elegant high-contrast serif, like an interactive film or immersive invitation.">
+<meta name="claude:search" content="A cinematic, scroll-driven party website for a New Year's Eve night at a mountain villa. It opens like a film, pushes in from distant city lights to a glowing villa on a ridge, reveals the finger food, drinks, DJ and photobooth one by one, counts down to midnight with fireworks as you scroll, then shows a short menu and a Whish payment ticket. Near-black with wine, ruby and blush accents and an elegant high-contrast serif, like an interactive film or immersive invitation.">
 <meta name="theme-color" content="#0a0809">
 <meta name="description" content="Thursday 31 December · 8:30 PM till late · Villa Zeinoun, Baabdat. Finger food, drinks, DJ and photobooth. $100 per person, places are limited.">
 <meta property="og:type" content="website">
@@ -18,7 +18,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0809'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='30' text-anchor='middle' fill='%23f6c3cd'%3E31%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@300;400;500;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
 :root{color-scheme:dark;--bg:#0a0809;--ink:#fbf0f1;--mute:#b79ea6;--ruby:#c81e4a;--blush:#f6c3cd;--wine:#3a0c1d;--line:rgba(246,195,205,.16);--ease:cubic-bezier(.23,1,.32,1);--io:cubic-bezier(.77,0,.175,1)}
@@ -196,7 +196,7 @@ html:not(.js) .tap{display:none}
     <div class="gl">
       <div class="inc">
         <div class="it rv"><svg viewBox="0 0 48 48"><path d="M6 32h36M9 32c2-8 8-12 15-12s13 4 15 12M24 20v-4M20 16h8"/></svg><span>Finger food</span></div>
-        <div class="it rv"><svg viewBox="0 0 48 48"><path d="M14 6h12l-1 13a5 5 0 0 1-10 0zM20 24v16M14 40h12M32 12h4M34 10v4M38 20h2"/></svg><span>Drinks</span></div>
+        <div class="it rv"><svg viewBox="0 0 48 48"><path d="M14 6h12l-1 13a5 5 0 0 1-10 0zM20 24v16M14 40h12M32 12h4M34 10v4M38 20h2"/></svg><span>Premium drinks</span></div>
         <div class="it rv"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v6M41 24h-6"/></svg><span>DJ</span></div>
         <div class="it rv"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="5"/><circle cx="24" cy="27" r="7"/><path d="M17 14l3-5h8l3 5M35 19h2"/></svg><span>Photobooth</span></div>
       </div>
@@ -306,33 +306,24 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 </section>
 
 <style>
-#menu{background:#0d0a0b}
-.mnu{max-width:960px;margin:0 auto}
-.mn{margin-top:50px;border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:18px;padding:20px 12px;border-bottom:1px solid var(--line);border-radius:14px;transition:background-color .3s ease,transform .3s var(--ease)}
-.row .ar{text-align:right;direction:rtl;font-family:Amiri,"Noto Naskh Arabic",serif}
-.row b{display:block;font:400 clamp(21px,2.6vw,27px)/1.25 "Bodoni Moda",serif}
-.row .ar b{font:400 clamp(21px,2.6vw,27px)/1.5 Amiri,serif}
-.row span{font-size:14px;color:var(--mute)}
-.row .dot{width:7px;height:7px;border-radius:50%;background:var(--ruby);opacity:.35;transition:transform .3s var(--ease),opacity .3s ease}
-.row.hd b{font-size:clamp(28px,3.4vw,36px)}
-.row.hd .ar b{font-weight:700}
-@media (hover:hover){.row:not(.hd):hover{background:rgba(255,255,255,.03);transform:scale(1.01)}.row:not(.hd):hover .dot{opacity:1;transform:scale(1.6)}}
-.mnote{margin-top:34px;text-align:center;font-size:14px;color:var(--mute)}
+#menu{background:#0d0a0b;border-block:1px solid var(--line);text-align:center}
+.mnu{max-width:1000px;margin:0 auto}
+.mi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:44px;border-top:1px solid var(--line)}
+.mi div{padding:34px 18px;border-bottom:1px solid var(--line)}
+.mi div+div{border-left:1px solid var(--line)}
+.mi svg{width:42px;height:42px;stroke:var(--blush);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 16px}
+.mi b{display:block;font:400 clamp(28px,3.4vw,40px)/1.1 "Bodoni Moda",serif}
+@media(max-width:640px){.mi{grid-template-columns:minmax(0,1fr)}.mi div+div{border-left:0}}
 </style>
 <section class="band" id="menu">
   <div class="mnu">
-    <p class="lbl" style="text-align:center">Finger food</p>
-    <h2 style="text-align:center">The <em>menu</em></h2>
-    <div class="mn" id="mn">
-      <div class="row hd"><div lang="fr"><b>Menu</b></div><i></i><div class="ar" lang="ar" dir="rtl"><b>قائمة الطعام</b></div></div>
-      <div class="row"><div lang="fr"><b>Bouchées froides</b><span>À venir</span></div><i class="dot"></i><div class="ar" lang="ar" dir="rtl"><b>لقمات باردة</b><span>قريباً</span></div></div>
-      <div class="row"><div lang="fr"><b>Mezzés</b><span>À venir</span></div><i class="dot"></i><div class="ar" lang="ar" dir="rtl"><b>مازة</b><span>قريباً</span></div></div>
-      <div class="row"><div lang="fr"><b>Bouchées chaudes</b><span>À venir</span></div><i class="dot"></i><div class="ar" lang="ar" dir="rtl"><b>لقمات ساخنة</b><span>قريباً</span></div></div>
-      <div class="row"><div lang="fr"><b>Douceurs</b><span>À venir</span></div><i class="dot"></i><div class="ar" lang="ar" dir="rtl"><b>حلويات</b><span>قريباً</span></div></div>
-      <div class="row"><div lang="fr"><b>Douceurs de minuit</b><span>À venir</span></div><i class="dot"></i><div class="ar" lang="ar" dir="rtl"><b>حلو منتصف الليل</b><span>قريباً</span></div></div>
+    <p class="lbl">The menu</p>
+    <h2>Served all <em>night</em></h2>
+    <div class="mi">
+      <div><svg viewBox="0 0 48 48"><path d="M14 6h12l-1 13a5 5 0 0 1-10 0zM20 24v16M14 40h12M32 12h4M34 10v4M38 20h2"/></svg><b>Premium drinks</b></div>
+      <div><svg viewBox="0 0 48 48"><path d="M6 32h36M9 32c2-8 8-12 15-12s13 4 15 12M24 20v-4M20 16h8"/></svg><b>Finger food</b></div>
+      <div><svg viewBox="0 0 48 48"><path d="M10 30h28l-3 10H13zM14 30c0-6 4-10 10-10s10 4 10 10M24 20v-6M21 11a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg><b>Desserts</b></div>
     </div>
-    <p class="mnote">Course titles hold the place of the final menu.</p>
   </div>
 </section>
 
