@@ -77,6 +77,9 @@ main,nav,footer{position:relative;z-index:1}
 .chap{display:flex;align-items:center;gap:14px;margin:0 0 26px;color:var(--blush);font:500 12px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase}
 .chap b{font:italic 400 38px/1 "Bodoni Moda",serif;letter-spacing:0;color:var(--ruby);text-transform:none}
 .chap:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(246,195,205,.5),transparent);transform-origin:0 50%}
+.chap svg,.ptag svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-right:-4px}
+.ptag i{font-style:normal;color:var(--mute);letter-spacing:.14em}
+.ptag i:before{content:"\00B7";margin-right:10px}
 .chap.c{justify-content:center}
 .chap.c:before{content:"";flex:1;max-width:120px;height:1px;background:linear-gradient(270deg,rgba(246,195,205,.5),transparent);transform-origin:100% 50%}
 .chap.c:after{max-width:120px}
@@ -210,7 +213,7 @@ html:not(.js) .tap{display:none}
 </style>
 <section class="band" id="glance" aria-label="At a glance">
   <div class="wrap">
-    <div class="chap"><b>01</b>The essentials</div>
+    <div class="chap"><b>01</b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</div>
     <h2 class="rv" style="font-size:clamp(34px,5vw,56px)">At a <em>glance</em></h2>
     <div class="gl">
       <div class="inc">
@@ -250,7 +253,7 @@ html:not(.js) #ascent{height:auto}html:not(.js) .stage{position:relative;height:
 </style>
 <section class="pin" id="ascent" data-pin aria-label="Villa Zeinoun, Baabdat">
   <div class="stage">
-    <div class="ptag" aria-hidden="true"><b>02</b>The place</div>
+    <div class="ptag" aria-hidden="true"><b>01</b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info<i>The villa</i></div>
     <div class="lay" data-k=".15"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#f6c3cd" id="stars"></g></svg></div>
     <div class="lay" data-k=".5"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M0 470 C160 410 300 430 430 390 C560 350 640 372 720 356 C820 336 930 380 1060 360 C1210 336 1330 392 1440 380 V900 H0Z" fill="#160c12"/>
@@ -292,12 +295,44 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 </style>
 <section class="pin" id="count" data-pin aria-label="Countdown to 2027">
   <div class="stage">
-    <div class="ptag" aria-hidden="true"><b>03</b>Midnight</div>
+    <div class="ptag" aria-hidden="true"><b>01</b><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info<i>Midnight</i></div>
     <div class="num">3</div><div class="num">2</div><div class="num">1</div><div class="num yr">2027</div>
   </div>
 </section>
 
 
+<style>
+#credits{position:relative;z-index:1;background:#050405;border-top:1px solid var(--line);text-align:center}
+.lu{list-style:none;margin:36px auto 0;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.lu li{padding:26px 10px;border-bottom:1px solid var(--line);font:400 clamp(26px,3.6vw,38px)/1.15 "Bodoni Moda",serif}
+.lu li+li{border-left:1px solid var(--line)}
+.star{max-width:760px;margin:22px auto 0;padding:34px 20px;border:1px solid rgba(200,30,74,.6);border-radius:26px;background:radial-gradient(70% 90% at 50% 0%,rgba(200,30,74,.22),transparent 70%)}
+.star small{display:block;font-size:14px;color:var(--blush);margin-bottom:12px}
+.star b{display:block;font:400 clamp(40px,7vw,68px)/1 "Bodoni Moda",serif}
+.star .eq{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:30px;margin-top:18px}
+.star .eq i{width:4px;height:100%;background:var(--ruby);border-radius:2px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
+.spons{margin:54px auto 0;max-width:760px}
+.spons p{margin:0;color:var(--mute);font-size:15px}
+.spons ul{list-style:none;margin:14px 0 10px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font:400 clamp(20px,2.6vw,26px) "Bodoni Moda",serif}
+@media(max-width:640px){.lu{grid-template-columns:minmax(0,1fr)}.lu li+li{border-left:0}}
+</style>
+<section class="band" id="credits" aria-label="Potential lineup">
+  <div class="chap c"><b>02</b><svg viewBox="0 0 24 24"><path d="M9 18V6l11-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM20 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/></svg>Lineup</div>
+  <p class="lbl" style="margin-top:-8px">Potential lineup</p>
+  <h2>On the <em>decks</em></h2>
+  <ul class="lu"><li>Calette et Pauline</li><li>Ralph Jefet</li><li>Country Rodge</li></ul>
+  <div class="star">
+    <small>Special appearance · Live performance</small>
+    <b>Ralph Semmoun</b>
+    <div class="eq" aria-hidden="true"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.45s"></i></div>
+  </div>
+  <div class="spons">
+    <p>Potential sponsors</p>
+    <ul><li>Apple</li><li>Meta</li><li>Choueifat Municipality</li><li>Newelne Ghazir</li><li>Nido</li></ul>
+    <p>Pending confirmation. None of them have been told yet.</p>
+  </div>
+</section>
 <style>
 #reserve{background:var(--bg);border-top:1px solid var(--line)}
 .rs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,80px);align-items:center}
@@ -323,7 +358,7 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 <section class="band" id="reserve">
   <div class="wrap rs">
     <div>
-      <div class="chap"><b>04</b>Reserve</div>
+      <div class="chap"><b>03</b><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V4H4z" transform="translate(0 2)"/></svg>Reserve</div>
       <h2>A private <em>party</em></h2>
       <p class="mute" style="margin:14px 0 0;color:var(--mute)">Places are limited and every name is confirmed with us before payment, so we know exactly who's coming.</p>
       <ol class="steps">
@@ -343,37 +378,6 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 </section>
 </main>
 
-<style>
-#credits{position:relative;z-index:1;background:#050405;border-top:1px solid var(--line);text-align:center}
-.lu{list-style:none;margin:36px auto 0;padding:0;max-width:760px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
-.lu li{padding:26px 10px;border-bottom:1px solid var(--line);font:400 clamp(26px,3.6vw,38px)/1.15 "Bodoni Moda",serif}
-.lu li+li{border-left:1px solid var(--line)}
-.star{max-width:760px;margin:22px auto 0;padding:34px 20px;border:1px solid rgba(200,30,74,.6);border-radius:26px;background:radial-gradient(70% 90% at 50% 0%,rgba(200,30,74,.22),transparent 70%)}
-.star small{display:block;font-size:14px;color:var(--blush);margin-bottom:12px}
-.star b{display:block;font:400 clamp(40px,7vw,68px)/1 "Bodoni Moda",serif}
-.star .eq{display:flex;justify-content:center;align-items:flex-end;gap:5px;height:30px;margin-top:18px}
-.star .eq i{width:4px;height:100%;background:var(--ruby);border-radius:2px;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
-@keyframes eq{0%,100%{transform:scaleY(.2)}50%{transform:scaleY(1)}}
-.spons{margin:54px auto 0;max-width:760px}
-.spons p{margin:0;color:var(--mute);font-size:15px}
-.spons ul{list-style:none;margin:14px 0 10px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;font:400 clamp(20px,2.6vw,26px) "Bodoni Moda",serif}
-@media(max-width:640px){.lu{grid-template-columns:minmax(0,1fr)}.lu li+li{border-left:0}}
-</style>
-<section class="band" id="credits" aria-label="Potential lineup">
-  <div class="chap c"><b>05</b>Potential lineup</div>
-  <h2>On the <em>decks</em></h2>
-  <ul class="lu"><li>Calette et Pauline</li><li>Ralph Jefet</li><li>Country Rodge</li></ul>
-  <div class="star">
-    <small>Special appearance · Live performance</small>
-    <b>Ralph Semmoun</b>
-    <div class="eq" aria-hidden="true"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.45s"></i></div>
-  </div>
-  <div class="spons">
-    <p>Potential sponsors</p>
-    <ul><li>Apple</li><li>Meta</li><li>Choueifat Municipality</li><li>Newelne Ghazir</li><li>Nido</li></ul>
-    <p>Pending confirmation. None of them have been told yet.</p>
-  </div>
-</section>
 
 
 <style>
@@ -601,10 +605,10 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
   // Chapters: draw each section's header in, and name the current one in the top bar
   const chIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); chIO.unobserve(e.target); } }), {threshold: .6});
   document.querySelectorAll('.chap').forEach(c => chIO.observe(c));
-  const names = {glance: ['01', 'The essentials'], ascent: ['02', 'The place'], count: ['03', 'Midnight'], reserve: ['04', 'Reserve'], credits: ['05', 'Lineup']};
+  const names = {glance: ['01', 'Info'], ascent: ['01', 'Info'], count: ['01', 'Info'], credits: ['02', 'Lineup'], reserve: ['03', 'Reserve']};
   const nowEl = $('now'); let nowId = null;
   const setNow = id => {
-    if (id === nowId) return; nowId = id;
+    const key = names[id] ? names[id][1] : ''; if (key === nowId) return; nowId = key;
     const old = nowEl.querySelector('span:not(.out)');
     const n = document.createElement('span'); n.className = 'pre';
     n.innerHTML = names[id] ? '<b>' + names[id][0] + '</b>' + names[id][1] : '&nbsp;';
@@ -615,7 +619,7 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
 
   // Toolbar: highlight the section on screen
   const tbl = [...document.querySelectorAll('#tb a')];
-  const secs = ['top', 'glance', 'ascent', 'count', 'reserve', 'credits'].map(id => $(id));
+  const secs = ['top', 'glance', 'ascent', 'count', 'credits', 'reserve'].map(id => $(id));
   const alias = {ascent: 'glance', count: 'glance'};
   const mark = () => {
     const mid = innerHeight * .45; let cur = 'top';
