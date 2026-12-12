@@ -40,7 +40,7 @@ main,nav,footer{position:relative;z-index:1}
 .btn:active{transform:scale(.96)}
 @media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px -12px rgba(200,30,74,.6)}.btn.ghost:hover{border-color:var(--blush);box-shadow:none}}
 .btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--blush);outline-offset:4px}
-@media (prefers-reduced-motion:reduce){.mq div,.eq i,.scrollcue i,.win{animation-duration:0s!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){.eq i,.scrollcue i,.win{animation-duration:0s!important;animation-iteration-count:1!important}html{scroll-behavior:auto}}
 #bar{position:fixed;top:0;left:0;right:0;height:2px;background:var(--ruby);transform-origin:0 50%;transform:scaleX(0);z-index:25}
 </style>
 </head>
@@ -66,19 +66,45 @@ main,nav,footer{position:relative;z-index:1}
 </div>
 
 <style>
-nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(6vw,20px);transition:background-color .4s ease,border-color .4s ease;border-bottom:1px solid transparent}
-nav.on{background:rgba(10,8,9,.97);border-color:var(--line)}
-nav .mk{font:italic 400 22px "Bodoni Moda",serif;text-decoration:none}
-nav .links{display:flex;gap:30px;font-size:15px}
-nav .links a{text-decoration:none;color:var(--mute);background:linear-gradient(var(--ruby),var(--ruby)) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .35s var(--ease),color .2s ease}
-@media (hover:hover){nav .links a:hover{color:var(--ink);background-size:100% 1px}}
-nav .btn{min-height:44px;padding:10px 22px;font-size:14px}
-@media(max-width:860px){nav .links{display:none}}
+#nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px max(6vw,20px);transition:background-color .4s ease,border-color .4s ease;border-bottom:1px solid transparent}
+#nav.on{background:rgba(10,8,9,.97);border-color:var(--line)}
+#nav .mk{font:italic 400 22px "Bodoni Moda",serif;text-decoration:none}
+#nav .links{display:flex;gap:30px;font-size:15px}
+#nav .links a{text-decoration:none;color:var(--mute);background:linear-gradient(var(--ruby),var(--ruby)) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .35s var(--ease),color .2s ease}
+@media (hover:hover){#nav .links a:hover{color:var(--ink);background-size:100% 1px}}
+#nav .btn{min-height:44px;padding:10px 22px;font-size:14px}
+@media(max-width:860px){#nav .links,#nav .btn{display:none}}
 </style>
 <nav id="nav">
   <a class="mk" href="#top">31.12</a>
-  <div class="links"><a href="#ascent">The villa</a><a href="#night">The night</a><a href="#menu">Finger food</a><a href="#reserve">Reserve</a></div>
-  <a class="btn" href="#reserve">Reserve · $100</a>
+  <div class="links"><a href="#glance">Info</a><a href="#night">The night</a><a href="#menu">Menu</a><a href="#reserve">Reserve</a></div>
+  <a class="btn" href="#reserve">Reserve</a>
+</nav>
+
+<style>
+.tb{display:none}
+@media(max-width:860px){
+.tb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:22;padding:6px;border-radius:22px;background:rgba(18,12,15,.94);border:1px solid var(--line);box-shadow:0 12px 40px -10px rgba(0,0,0,.8)}
+.tb a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:52px;border-radius:16px;text-decoration:none;color:var(--mute);font-size:11px;font-weight:500;transition:color .2s ease,background-color .2s ease}
+.tb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.tb a.on{color:var(--ink);background:rgba(255,255,255,.06)}
+.tb a.go{background:var(--ruby);color:#fff}
+.tb a.go[aria-current]{box-shadow:inset 0 0 0 2px #fff3}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+:root{--tb:84px}
+html{scroll-padding-bottom:var(--tb)}
+.hero{min-height:calc(100svh - var(--tb))}
+.act{margin-top:30px}
+.rs>.ticket{order:-1}
+.lay[data-fade]{top:calc(-1 * var(--tb));bottom:var(--tb)}
+}
+</style>
+<nav class="tb" id="tb" aria-label="Sections">
+  <a href="#top" data-s="top"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Home</a>
+  <a href="#glance" data-s="glance"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>Info</a>
+  <a href="#night" data-s="night"><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>The night</a>
+  <a href="#menu" data-s="menu"><svg viewBox="0 0 24 24"><path d="M4 15h16M6 15a6 6 0 0 1 12 0M12 9V7M3 19h18"/></svg>Menu</a>
+  <a href="#reserve" data-s="reserve" class="go"><svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 0 0 0 4v4h16v-4a2 2 0 0 1 0-4V4H4z" transform="translate(0 2)"/></svg>Reserve</a>
 </nav>
 
 <main>
@@ -112,7 +138,7 @@ nav .btn{min-height:44px;padding:10px 22px;font-size:14px}
   <div class="in">
     <p class="lbl up" style="animation-delay:.05s">Villa Zeinoun · Baabdat</p>
     <h1 id="title" aria-label="New Year's Eve"><span class="w">New</span> <span class="w">Year's</span> <span class="w"><em>Eve</em></span></h1>
-    <p class="when up" style="animation-delay:.45s"><b>Thursday 31 December</b> · <span style="white-space:nowrap">8:30 PM till late</span></p>
+    <p class="when up" style="animation-delay:.45s"><b style="white-space:nowrap">Thursday 31 December ·</b> <span style="white-space:nowrap">8:30 PM till late</span></p>
     <p class="sr" role="timer" id="cdtxt"></p>
     <div class="cd up" style="animation-delay:.55s" aria-hidden="true">
       <div class="unit"><div class="dg" data-u="d"></div><small>days</small></div>
@@ -122,16 +148,69 @@ nav .btn{min-height:44px;padding:10px 22px;font-size:14px}
     </div>
     <div class="act up" style="animation-delay:.65s">
       <a class="btn" href="#reserve">Reserve a place · $100</a>
-      <button class="btn ghost" id="preview" type="button">Preview midnight</button>
     </div>
     <div class="scrollcue up" style="animation-delay:.8s"><span>Scroll to climb · tap to light the sky</span><i></i></div>
   </div>
 </header>
 
 <style>
+#glance{position:relative;background:linear-gradient(180deg,rgba(10,8,9,0),#0a0809 30%)}
+.gl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.g{position:relative;padding:22px 20px;border:1px solid var(--line);border-radius:22px;background:#110c0f;overflow:hidden;transition:transform .35s var(--ease),border-color .3s ease}
+.g small{display:block;font-size:13px;color:var(--mute);margin-bottom:8px}
+.g b{display:block;font:400 clamp(24px,2.8vw,32px)/1.12 "Bodoni Moda",serif}
+.g p{margin:8px 0 0;color:var(--mute);font-size:15px}
+.g a{color:var(--blush);font-weight:500;text-decoration:none;border-bottom:1px solid var(--line)}
+.g.wide{grid-column:span 2}
+.g.map{grid-column:1/-1;padding:0;height:clamp(240px,34vw,340px)}
+.g.map iframe{width:100%;height:100%;border:0;display:block;filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95)}
+.g.map .mapgo{position:absolute;right:12px;bottom:12px;padding:10px 16px;border-radius:999px;background:var(--ruby);color:#fff;border:0;font-size:14px}
+.g.price b{font-size:clamp(44px,5vw,60px);color:var(--blush)}
+.inc{grid-column:1/-1;margin-bottom:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.it{all:unset;box-sizing:border-box;cursor:pointer;position:relative;padding:20px 16px 18px;border:1px solid var(--line);border-radius:22px;background:#110c0f;text-align:center;transition:transform .3s var(--ease),border-color .3s ease,background-color .3s ease}
+.it svg{width:40px;height:40px;stroke:var(--blush);fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;display:block;margin:0 auto 10px}
+.it span{display:block;font:400 22px/1.1 "Bodoni Moda",serif;color:var(--ink)}
+.it em{display:block;font-style:normal;font-size:14px;color:var(--mute);margin-top:8px}
+.js .it em{max-height:0;opacity:0;overflow:hidden;margin-top:0;transition:max-height .4s var(--ease),opacity .3s ease,margin .4s var(--ease)}
+.it[aria-expanded=true]{border-color:rgba(200,30,74,.7);background:#1a0e14}
+.js .it[aria-expanded=true] em{max-height:80px;opacity:1;margin-top:8px}
+.it:focus-visible{outline:2px solid var(--blush);outline-offset:3px}
+.it:active{transform:scale(.97)}
+@media (hover:hover) and (pointer:fine){.it:hover,.g:hover{transform:translateY(-3px);border-color:rgba(200,30,74,.55)}}
+html:not(.js) .tap{display:none}
+.tap{margin-top:12px;font-size:13px;color:var(--mute);text-align:center}
+.js #glance .rv{opacity:0;transform:translateY(18px)}
+.js #glance.in .rv{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js #glance.in .it svg *{animation:draw 1.2s var(--ease) both}
+@keyframes draw{from{stroke-dasharray:120;stroke-dashoffset:120}to{stroke-dasharray:120;stroke-dashoffset:0}}
+@media(max-width:860px){.gl{grid-template-columns:repeat(2,minmax(0,1fr))}.inc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.g.wide{grid-column:1/-1}}
+</style>
+<section class="band" id="glance" aria-label="At a glance">
+  <div class="wrap">
+    <p class="lbl rv">At a glance</p>
+    <h2 class="rv">Everything in <em>one look</em></h2>
+    <p class="tap rv" style="text-align:left">Tap what's included for details</p>
+    <div class="gl">
+      <div class="inc">
+        <button class="it rv" type="button" aria-expanded="false"><svg viewBox="0 0 48 48"><path d="M6 32h36M9 32c2-8 8-12 15-12s13 4 15 12M24 20v-4M20 16h8"/></svg><span>Finger food</span><em>Hot and cold, passed around all evening.</em></button>
+        <button class="it rv" type="button" aria-expanded="false"><svg viewBox="0 0 48 48"><path d="M14 6h12l-1 13a5 5 0 0 1-10 0zM20 24v16M14 40h12M32 12h4M34 10v4M38 20h2"/></svg><span>Drinks</span><em>All night, with a glass raised at midnight.</em></button>
+        <button class="it rv" type="button" aria-expanded="false"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="17"/><circle cx="24" cy="24" r="5"/><path d="M24 7v6M41 24h-6"/></svg><span>DJ</span><em>From the first arrivals to long after midnight.</em></button>
+        <button class="it rv" type="button" aria-expanded="false"><svg viewBox="0 0 48 48"><rect x="6" y="14" width="36" height="26" rx="5"/><circle cx="24" cy="27" r="7"/><path d="M17 14l3-5h8l3 5M35 19h2"/></svg><span>Photobooth</span><em>The first pictures of 2027.</em></button>
+      </div>
+      <div class="g wide rv"><small>When</small><b>Thursday 31 December</b><p>8:30 PM till late. Countdown together at midnight.</p></div>
+      <div class="g wide rv"><small>Where</small><b>Villa Zeinoun, Baabdat</b><p>In the Metn hills above Beirut. <a href="https://www.google.com/maps/dir/?api=1&destination=33.8811076,35.6651658&destination_place_id=ChIJ6Y55kvU5HxURnpVFkWdc89A" target="_blank" rel="noopener">Get directions</a></p></div>
+      <div class="g wide price rv"><small>Ticket</small><b>$100</b><p>Per person, everything included. Pay by Whish. <a href="#reserve">How to reserve</a></p></div>
+      <div class="g wide rv"><small>Bring</small><b>A warm coat</b><p>Mountain nights are cold on the terrace.</p></div>
+      <div class="g map rv"><iframe title="Map of Villa Zeinoun" src="https://maps.google.com/maps?q=Zeinoun%20Villa%20%4033.8811076,35.6651658&amp;ll=33.8811076,35.6651658&amp;z=14&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="mapgo" href="https://www.google.com/maps/dir/?api=1&amp;destination=33.8811076,35.6651658&amp;destination_place_id=ChIJ6Y55kvU5HxURnpVFkWdc89A" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    </div>
+      </div>
+</section>
+
+<style>
 .pin{position:relative;scroll-margin-top:0}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
-#ascent{height:340vh}
+#ascent{height:240vh}
 #ascent .stage{background:linear-gradient(#07060a 0%,#0c0810 55%,#120a0f 100%)}
 .lay{position:absolute;inset:0;transform-origin:50% 40%}
 .lay svg{width:100%;height:100%;display:block}
@@ -174,12 +253,12 @@ html:not(.js) #ascent{height:auto}html:not(.js) .stage{position:relative;height:
     </svg></div>
     <div class="cap top" data-a="-.1" data-b=".3"><p>The year ends down there.</p></div>
     <div class="cap top" data-a=".32" data-b=".62"><p>Ours ends up here.</p></div>
-    <div class="cap last" style="bottom:calc(100lvh - 100svh + 10%)" data-a=".66" data-b="1.1"><h2 class="big">Villa <em>Zeinoun</em></h2><div class="sm">Baabdat · Thursday 31 December · <span style="white-space:nowrap">8:30 PM till late</span></div></div>
+    <div class="cap last" style="bottom:calc(100lvh - 100svh + 10% + var(--tb,0px))" data-a=".66" data-b="1.1"><h2 class="big">Villa <em>Zeinoun</em></h2><div class="sm">Baabdat, above Beirut</div></div>
   </div>
 </section>
 
 <style>
-#night{height:480vh}
+#night{height:330vh}
 #night .stage{display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 50%,rgba(58,12,29,.35),transparent 70%)}
 .wd{position:absolute;left:0;right:0;top:50%;text-align:center;padding:0 24px;transform:translateY(-50%)}
 .wd h2{font-size:clamp(52px,14vw,190px);letter-spacing:-.02em;line-height:1.02}
@@ -198,25 +277,24 @@ html:not(.js) #night{height:auto}html:not(.js) #night .stage{height:auto;display
 <section class="pin" id="night" data-pin aria-label="The night">
   <div class="stage">
     <p class="lbl nlbl">One ticket, the whole night</p>
-    <div class="wd"><h2>Finger <em>food.</em></h2><p>Passed around all evening, hot and cold.</p></div>
-    <div class="wd"><h2><em>Drinks.</em></h2><p>Poured all night, with a glass raised at midnight.</p></div>
-    <div class="wd"><h2>The <em>DJ.</em></h2><div class="eq" aria-hidden="true"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.45s"></i><i style="animation-delay:-.75s"></i><i style="animation-delay:-.2s"></i></div><p>From the first arrivals to the countdown and long after.</p></div>
-    <div class="wd"><h2>The <em>photobooth.</em></h2><p>The first pictures of 2027, with the people you came with.</p></div>
-    <div class="wd"><h2><span style="color:var(--blush)">$</span>100</h2><p>Per person. All of it included.</p></div>
+    <div class="wd"><h2>Finger <em>food.</em></h2></div>
+    <div class="wd"><h2><em>Drinks.</em></h2></div>
+    <div class="wd"><h2>The <em>DJ.</em></h2><div class="eq" aria-hidden="true"><i></i><i style="animation-delay:-.3s"></i><i style="animation-delay:-.6s"></i><i style="animation-delay:-.15s"></i><i style="animation-delay:-.45s"></i><i style="animation-delay:-.75s"></i><i style="animation-delay:-.2s"></i></div></div>
+    <div class="wd"><h2>The <em>photobooth.</em></h2></div>
     <div class="flash" id="flash"></div>
-    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
   </div>
 </section>
 
 <style>
-#count{height:320vh}
+#count{height:220vh}
 #count .stage{display:grid;place-items:center;text-align:center}
 .num{font:400 clamp(200px,44vw,520px)/1 "Bodoni Moda",serif;font-variant-numeric:lining-nums;position:absolute;left:0;right:0;top:50%;transform:translateY(-50%)}
 .js .num{opacity:0}
 .num.yr{font-style:italic;color:var(--blush);font-size:clamp(130px,26vw,330px)}
-.ccap{position:absolute;bottom:calc(100lvh - 100svh + 12%);left:0;right:0;padding:0 24px;color:var(--mute)}
+.ccap{position:absolute;bottom:calc(100lvh - 100svh + 12% + var(--tb,0px));left:0;right:0;padding:0 24px;color:var(--mute)}
 .js .ccap{opacity:0}
-html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:not(.js) .num:not(.yr){display:none}html:not(.js) .cd,html:not(.js) #preview,html:not(.js) .scrollcue,html:not(.js) .mq,html:not(.js) #intro{display:none}
+html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:not(.js) .num:not(.yr){display:none}html:not(.js) .cd,html:not(.js) .scrollcue,html:not(.js) #intro{display:none}
 </style>
 <section class="pin" id="count" data-pin aria-label="Countdown to 2027">
   <div class="stage">
@@ -224,15 +302,6 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
     <p class="ccap">Spend the first minute of the year with us.</p>
   </div>
 </section>
-
-<style>
-.mq{overflow:hidden;border-block:1px solid var(--line);background:var(--bg);padding:22px 0}
-.mq div{display:flex;width:max-content;animation:mq 40s linear infinite}
-.mq span{font:italic 400 clamp(30px,4.6vw,54px)/1 "Bodoni Moda",serif;white-space:nowrap;padding-right:40px}
-.mq span b{font-style:normal;color:var(--ruby);padding:0 22px;font-weight:400}
-@keyframes mq{to{transform:translateX(-50%)}}
-</style>
-<div class="mq" aria-hidden="true"><div id="mq"><span>Villa Zeinoun<b>✦</b>Baabdat<b>✦</b>31 December<b>✦</b>Finger food<b>✦</b>Drinks<b>✦</b>DJ<b>✦</b>Photobooth<b>✦</b>Midnight<b>✦</b></span><span>Villa Zeinoun<b>✦</b>Baabdat<b>✦</b>31 December<b>✦</b>Finger food<b>✦</b>Drinks<b>✦</b>DJ<b>✦</b>Photobooth<b>✦</b>Midnight<b>✦</b></span></div></div>
 
 <style>
 #menu{background:#0d0a0b}
@@ -251,8 +320,8 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 </style>
 <section class="band" id="menu">
   <div class="mnu">
-    <p class="lbl" style="text-align:center">The menu</p>
-    <h2 style="text-align:center">Finger <em>food</em></h2>
+    <p class="lbl" style="text-align:center">Finger food</p>
+    <h2 style="text-align:center">The <em>menu</em></h2>
     <div class="mn" id="mn">
       <div class="row hd"><div lang="fr"><b>Menu</b></div><i></i><div class="ar" lang="ar" dir="rtl"><b>قائمة الطعام</b></div></div>
       <div class="row"><div lang="fr"><b>Bouchées froides</b><span>À venir</span></div><i class="dot"></i><div class="ar" lang="ar" dir="rtl"><b>لقمات باردة</b><span>قريباً</span></div></div>
@@ -262,32 +331,6 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
       <div class="row"><div lang="fr"><b>Douceurs de minuit</b><span>À venir</span></div><i class="dot"></i><div class="ar" lang="ar" dir="rtl"><b>حلو منتصف الليل</b><span>قريباً</span></div></div>
     </div>
     <p class="mnote">Course titles hold the place of the final menu.</p>
-  </div>
-</section>
-
-<style>
-#time{background:var(--bg)}
-.tl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,70px);margin-top:20px}
-.tl div{padding-top:34px;border-top:1px solid var(--line);position:relative}
-.tl div:before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--ink)}
-.tl div+div:before{background:var(--ruby);animation:ping 1.8s ease-out infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(200,30,74,.6)}100%{box-shadow:0 0 0 14px rgba(200,30,74,0)}}
-.tl b{display:block;font:400 clamp(64px,10vw,130px)/.95 "Bodoni Moda",serif;letter-spacing:-.02em}
-.tl div+div b{font-style:italic;color:var(--blush)}
-.tl p{margin:16px 0 0;color:var(--mute);max-width:380px}
-.where{margin-top:60px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:30px;border-top:1px solid var(--line)}
-.where p{margin:0;color:var(--mute);max-width:520px}
-@media(max-width:640px){.tl{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="band" id="time">
-  <div class="wrap">
-    <p class="lbl">The night</p>
-    <h2 class="sr">Times and directions</h2>
-    <div class="tl">
-      <div><b>8:30 PM</b><p>Doors open. Arrive, find your people, take a glass.</p></div>
-      <div><b>Midnight</b><p>The countdown together, the first minutes of 2027, and the party carries on till late.</p></div>
-    </div>
-    <div class="where"><p>Villa Zeinoun, Baabdat, in the Metn hills above Beirut. Mountain nights are cold: bring a coat for the terrace.</p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=Villa+Zeinoun+Baabdat+Lebanon" target="_blank" rel="noopener">Get directions</a></div>
   </div>
 </section>
 
@@ -308,8 +351,6 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 .tnum{margin:26px 0 6px;font-size:14px;color:var(--mute)}
 .tnum strong{display:block;font:400 clamp(32px,4.6vw,44px)/1.1 "Bodoni Moda",serif;color:var(--ink);font-variant-numeric:lining-nums}
 #copied{min-height:22px;font-size:14px;color:var(--blush);margin-top:10px}
-.few{display:inline-flex;align-items:center;gap:10px;margin-top:26px;color:var(--blush);font-weight:500}
-.few:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--ruby);animation:ping 1.8s ease-out infinite}
 @media(max-width:860px){.rs{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band" id="reserve">
@@ -317,12 +358,12 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
     <div>
       <p class="lbl">Reserve</p>
       <h2>Places are <em>limited</em></h2>
+      <p class="mute" style="margin:14px 0 0;color:var(--mute)">Reserve early: the list closes when it's full.</p>
       <ol class="steps">
-        <li><div><b>Pay by Whish</b><p>$100 per person to <span style="white-space:nowrap">71 907 240</span>.</p></div></li>
+        <li><div><b>Pay by Whish</b><p>$100 per person to the number on the ticket.</p></div></li>
         <li><div><b>Add your names</b><p>Write every guest's name in the Whish note.</p></div></li>
         <li><div><b>You're on the list</b><p>Whish sends your confirmation. See you on the 31st.</p></div></li>
       </ol>
-      <span class="few">Reserve early, the list closes when it's full</span>
     </div>
     <div class="ticket">
       <div class="tk-h">New Year's Eve · 31.12</div>
@@ -341,26 +382,8 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
 </style>
 <footer>
   <b>See you at midnight</b>
-  New Year's Eve · Thursday 31 December · 8:30 PM till late · Villa Zeinoun, Baabdat
+  New Year's Eve · 31.12
 </footer>
-
-<style>
-#mid{visibility:hidden;position:fixed;inset:0;z-index:30;display:grid;place-items:center;text-align:center;padding:0 24px;background:radial-gradient(60% 50% at 50% 45%,#241017,#0a0809 75%);opacity:0;pointer-events:none;transition:opacity .5s ease,visibility 0s .5s}
-#mid.on{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .5s ease}
-#mid .big{font:400 clamp(160px,40vw,420px)/1 "Bodoni Moda",serif;font-variant-numeric:lining-nums}
-#mid .big.go{animation:pop .95s var(--ease)}
-@keyframes pop{from{opacity:0;transform:scale(1.25);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
-#mid .end{display:none}
-#mid.done .big{font-style:italic;color:var(--blush);font-size:clamp(120px,26vw,330px)}
-#mid.done .end{display:block}
-#mid .end p{font-size:clamp(18px,2.4vw,22px);margin:4px 0 28px}
-#mid .x{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
-</style>
-<div id="mid" role="dialog" aria-modal="true" aria-label="Midnight preview">
-  <button class="x" id="midx" type="button" aria-label="Close">×</button>
-  <div><div class="big" id="big">3</div>
-  <div class="end"><p>Happy New Year. Spend the first minute of it with us.</p><a class="btn" href="#reserve" id="midgo">Reserve a place · $100</a></div></div>
-</div>
 
 <script>
 {
@@ -491,7 +514,7 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
   else { raf = requestAnimationFrame(frame); document.addEventListener('visibilitychange', () => { cancelAnimationFrame(raf); if (!document.hidden) raf = requestAnimationFrame(frame); }); }
   addEventListener('pointermove', e => { ptr = {x: e.clientX, y: e.clientY}; }, {passive: true});
   document.addEventListener('pointerdown', e => {
-    if (hidden || e.target.closest('a,button,.ticket,#menu,#intro,#mid,#ascent,#time,#reserve,footer')) return;
+    if (hidden || e.target.closest('a,button,.ticket,#menu,#intro,#ascent,#glance,#reserve,footer,.tb')) return;
     burst(e.clientX, e.clientY, 80, 1.1);
   });
 
@@ -501,7 +524,7 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
   let introDone = false, itimers = [];
   const endIntro = () => {
     if (introDone) return; introDone = true;
-    itimers.forEach(clearTimeout); intro.classList.add('gone'); go(); document.querySelector('main').inert = false; $('nav').inert = false;
+    itimers.forEach(clearTimeout); intro.classList.add('gone'); go(); document.querySelector('main').inert = false; $('nav').inert = false; $('tb').inert = false;
     setTimeout(() => burst(W / 2, H * .3, 110, 1.3), 500);
     setTimeout(() => { intro.style.display = 'none'; }, 1200);
     try { sessionStorage.setItem('nye-intro', '1'); } catch (e) {}
@@ -516,7 +539,7 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
     itimers.push(setTimeout(() => { clearInterval(ci); endIntro(); }, 3700));
     intro.addEventListener('click', endIntro);
     addEventListener('keydown', e => { if (e.key === 'Escape') endIntro(); });
-    document.querySelector('main').inert = true; $('nav').inert = true;
+    document.querySelector('main').inert = true; $('nav').inert = true; $('tb').inert = true;
     $('skip').focus();
   }
 
@@ -548,13 +571,13 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
     wds.forEach((w, i) => {
       const local = (pn - i * seg) / seg, o = clamp(Math.min(local / .25, (1 - local) / .25));
       const s = 1.08 - .08 * clamp(local / .4);
-      w.style.opacity = i === n - 1 ? clamp(local / .25) : i === 0 ? clamp((1 - local) / .25) : o;
+      w.style.opacity = i === n - 1 ? clamp(Math.min(local / .25, 1)) : i === 0 ? clamp((1 - local) / .25) : o;
       w.style.transform = `translateY(calc(-50% + ${(1 - clamp(local / .25)) * 30 - clamp((local - .75) / .25) * 30}px)) scale(${s})`;
     });
     const idx = Math.min(n - 1, Math.floor(pn * n));
     dots.forEach((d, i) => d.classList.toggle('on', i === idx));
     const photo = 3 * seg + seg * .15;
-    flash.style.opacity = clamp(1 - Math.abs(pn - photo) / .02) * .9;
+    flash.style.opacity = clamp(1 - Math.abs(pn - photo) / .02) * (calm ? .2 : .9);
 
     const pc = prog(count);
     nums.forEach((nm, i) => {
@@ -577,34 +600,24 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
   const onScroll = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; render(); }); } };
   addEventListener('scroll', onScroll, {passive: true}); addEventListener('resize', onScroll); render();
 
-  // Midnight preview
-  const mid = $('mid'), big = $('big');
-  const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; document.querySelector('main').inert = on; nav.inert = on; };
-  mid.addEventListener('keydown', e => {
-    if (e.key !== 'Tab') return;
-    const f = [...mid.querySelectorAll('button,a')].filter(el => el.offsetParent !== null);
-    const i = f.indexOf(document.activeElement);
-    if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
-    else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
-  });
-  let timers = [];
-  const showNum = v => { big.textContent = v; big.classList.remove('go'); void big.offsetWidth; big.classList.add('go'); };
-  const openMid = () => {
-    timers.forEach(clearTimeout); timers = [];
-    mid.classList.remove('done'); mid.classList.add('on'); cv.style.zIndex = 31; ov = true; lock(true);
-    showNum('3');
-    timers.push(setTimeout(() => showNum('2'), 1000), setTimeout(() => showNum('1'), 2000));
-    timers.push(setTimeout(() => {
-      mid.classList.add('done'); showNum('2027');
-      for (let i = 0; i < 9; i++) timers.push(setTimeout(() => burst(W * (.1 + Math.random() * .8), H * (.12 + Math.random() * .5), 110, 1.4), i * 260));
-    }, 3000));
-    $('midx').focus();
+  // Recap: reveal once, tap items for details
+  const gl = $('glance');
+  [...gl.querySelectorAll('.rv')].forEach((el, i) => { el.style.transitionDelay = (i * 0.06) + 's'; });
+  new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { gl.classList.add('in'); ob.disconnect(); setTimeout(() => gl.querySelectorAll('.rv').forEach(el => { el.style.transitionDelay = ''; }), 1600); } }, {threshold: .15}).observe(gl);
+  gl.querySelectorAll('.it').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true')));
+
+  // Toolbar: highlight the section on screen
+  const tbl = [...document.querySelectorAll('#tb a')];
+  const secs = ['top', 'glance', 'ascent', 'night', 'count', 'menu', 'reserve'].map(id => $(id));
+  const alias = {ascent: 'night', count: 'night'};
+  const mark = () => {
+    const mid = innerHeight * .45; let cur = 'top';
+    for (const el of secs) if (el.getBoundingClientRect().top <= mid) cur = el.id;
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 4) cur = 'reserve';
+    cur = alias[cur] || cur;
+    tbl.forEach(a => { const on = a.dataset.s === cur; a.classList.toggle('on', on && cur !== 'reserve'); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   };
-  const closeMid = () => { if (!mid.classList.contains('on')) return; timers.forEach(clearTimeout); mid.classList.remove('on'); cv.style.zIndex = 0; ov = false; lock(false); $('preview').focus({preventScroll: true}); };
-  $('preview').addEventListener('click', openMid);
-  $('midx').addEventListener('click', closeMid);
-  $('midgo').addEventListener('click', () => { timers.forEach(clearTimeout); mid.classList.remove('on'); cv.style.zIndex = 0; ov = false; lock(false); });
-  addEventListener('keydown', e => { if (e.key === 'Escape' && mid.classList.contains('on')) closeMid(); });
+  addEventListener('scroll', mark, {passive: true}); mark();
 
   const msgEl = $('copied');
   $('copy').addEventListener('click', async () => {
