@@ -69,8 +69,35 @@ main,nav,footer{position:relative;z-index:1}
 #nav .btn{min-height:44px;padding:10px 22px;font-size:14px}
 @media(max-width:860px){#nav .links,#nav .btn{display:none}}
 </style>
+<style>
+.band{position:relative}
+.band+.band,.pin+.band{border-top:1px solid var(--line)}
+.band:before{content:"";position:absolute;top:-1px;left:50%;width:min(320px,60vw);height:1px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,var(--ruby),transparent);box-shadow:0 0 18px 2px rgba(200,30,74,.45)}
+#glance:before{display:none}
+.chap{display:flex;align-items:center;gap:14px;margin:0 0 26px;color:var(--blush);font:500 12px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.chap b{font:italic 400 38px/1 "Bodoni Moda",serif;letter-spacing:0;color:var(--ruby);text-transform:none}
+.chap:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(246,195,205,.5),transparent);transform-origin:0 50%}
+.chap.c{justify-content:center}
+.chap.c:before{content:"";flex:1;max-width:120px;height:1px;background:linear-gradient(270deg,rgba(246,195,205,.5),transparent);transform-origin:100% 50%}
+.chap.c:after{max-width:120px}
+.js .chap{opacity:0;transform:translateY(14px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .chap:after,.js .chap.c:before{transform:scaleX(0);transition:transform 1.4s var(--ease) .2s}
+.js .chap.on{opacity:1;transform:none}
+.js .chap.on:after,.js .chap.on.c:before{transform:scaleX(1)}
+.ptag{position:absolute;top:calc(env(safe-area-inset-top) + 82px);left:max(6vw,20px);z-index:3;display:flex;align-items:center;gap:12px;color:var(--blush);font:500 12px/1 Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;pointer-events:none}
+.ptag b{font:italic 400 30px/1 "Bodoni Moda",serif;letter-spacing:0;color:var(--ruby);text-transform:none}
+.ptag:after{content:"";width:60px;height:1px;background:rgba(246,195,205,.5)}
+#now{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:20px;overflow:hidden;font:500 12px/20px Manrope,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--blush);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s ease}
+#nav.on #now{opacity:1}
+#now span{display:block;transition:transform .55s var(--ease),opacity .55s var(--ease)}
+#now span.out{transform:translateY(-100%);opacity:0}
+#now span.pre{transform:translateY(100%);opacity:0;transition:none}
+#now b{font:italic 400 17px/20px "Bodoni Moda",serif;letter-spacing:0;color:var(--ruby);margin-right:8px;text-transform:none}
+@media(min-width:861px){#now{left:auto;right:auto;position:static;transform:none}}
+</style>
 <nav id="nav">
   <a class="mk" href="#top">31.12</a>
+  <div id="now" aria-hidden="true"><span></span></div>
   <div class="links"><a href="#glance">Info</a><a href="#credits">Lineup</a><a href="#reserve">Reserve</a></div>
   <a class="btn" href="#reserve">Reserve</a>
 </nav>
@@ -183,6 +210,7 @@ html:not(.js) .tap{display:none}
 </style>
 <section class="band" id="glance" aria-label="At a glance">
   <div class="wrap">
+    <div class="chap"><b>01</b>The essentials</div>
     <h2 class="rv" style="font-size:clamp(34px,5vw,56px)">At a <em>glance</em></h2>
     <div class="gl">
       <div class="inc">
@@ -222,6 +250,7 @@ html:not(.js) #ascent{height:auto}html:not(.js) .stage{position:relative;height:
 </style>
 <section class="pin" id="ascent" data-pin aria-label="Villa Zeinoun, Baabdat">
   <div class="stage">
+    <div class="ptag" aria-hidden="true"><b>02</b>The place</div>
     <div class="lay" data-k=".15"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#f6c3cd" id="stars"></g></svg></div>
     <div class="lay" data-k=".5"><svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <path d="M0 470 C160 410 300 430 430 390 C560 350 640 372 720 356 C820 336 930 380 1060 360 C1210 336 1330 392 1440 380 V900 H0Z" fill="#160c12"/>
@@ -263,6 +292,7 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 </style>
 <section class="pin" id="count" data-pin aria-label="Countdown to 2027">
   <div class="stage">
+    <div class="ptag" aria-hidden="true"><b>03</b>Midnight</div>
     <div class="num">3</div><div class="num">2</div><div class="num">1</div><div class="num yr">2027</div>
   </div>
 </section>
@@ -293,7 +323,7 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 <section class="band" id="reserve">
   <div class="wrap rs">
     <div>
-      <p class="lbl">Reserve</p>
+      <div class="chap"><b>04</b>Reserve</div>
       <h2>A private <em>party</em></h2>
       <p class="mute" style="margin:14px 0 0;color:var(--mute)">Places are limited and every name is confirmed with us before payment, so we know exactly who's coming.</p>
       <ol class="steps">
@@ -330,7 +360,7 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
 @media(max-width:640px){.lu{grid-template-columns:minmax(0,1fr)}.lu li+li{border-left:0}}
 </style>
 <section class="band" id="credits" aria-label="Potential lineup">
-  <p class="lbl">Potential lineup</p>
+  <div class="chap c"><b>05</b>Potential lineup</div>
   <h2>On the <em>decks</em></h2>
   <ul class="lu"><li>Calette et Pauline</li><li>Ralph Jefet</li><li>Country Rodge</li></ul>
   <div class="star">
@@ -567,6 +597,22 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
     if (f) { f.remove(); m.classList.add('nomap'); m.insertAdjacentHTML('afterbegin', '<div><p>Villa Zeinoun, Baabdat</p></div>'); m.firstElementChild.appendChild(m.querySelector('.mapgo')); }
   }
 
+
+  // Chapters: draw each section's header in, and name the current one in the top bar
+  const chIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); chIO.unobserve(e.target); } }), {threshold: .6});
+  document.querySelectorAll('.chap').forEach(c => chIO.observe(c));
+  const names = {glance: ['01', 'The essentials'], ascent: ['02', 'The place'], count: ['03', 'Midnight'], reserve: ['04', 'Reserve'], credits: ['05', 'Lineup']};
+  const nowEl = $('now'); let nowId = null;
+  const setNow = id => {
+    if (id === nowId) return; nowId = id;
+    const old = nowEl.querySelector('span:not(.out)');
+    const n = document.createElement('span'); n.className = 'pre';
+    n.innerHTML = names[id] ? '<b>' + names[id][0] + '</b>' + names[id][1] : '&nbsp;';
+    nowEl.appendChild(n); n.offsetHeight;
+    if (old) { old.classList.add('out'); old.style.position = 'absolute'; setTimeout(() => old.remove(), 600); }
+    requestAnimationFrame(() => n.classList.remove('pre'));
+  };
+
   // Toolbar: highlight the section on screen
   const tbl = [...document.querySelectorAll('#tb a')];
   const secs = ['top', 'glance', 'ascent', 'count', 'reserve', 'credits'].map(id => $(id));
@@ -574,7 +620,7 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
   const mark = () => {
     const mid = innerHeight * .45; let cur = 'top';
     for (const el of secs) if (el.getBoundingClientRect().top <= mid) cur = el.id;
-    
+    setNow(cur);
     cur = alias[cur] || cur;
     tbl.forEach(a => { const on = a.dataset.s === cur; a.classList.toggle('on', on && cur !== 'reserve'); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   };
