@@ -89,7 +89,6 @@ body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
 html{scroll-padding-bottom:var(--tb)}
 .hero{min-height:calc(100svh - var(--tb))}
 .act{margin-top:30px}
-.rs>.ticket{order:-1}
 .lay[data-fade]{top:calc(-1 * var(--tb));bottom:var(--tb)}
 }
 </style>
@@ -130,7 +129,7 @@ html{scroll-padding-bottom:var(--tb)}
 </style>
 <header class="hero" id="top">
   <div class="in">
-    <p class="lbl up" style="animation-delay:.05s">Villa Zeinoun · Baabdat</p>
+    <p class="lbl up" style="animation-delay:.05s">A private party · Villa Zeinoun, Baabdat</p>
     <h1 id="title" aria-label="New Year's Eve"><span class="w">New</span> <span class="w">Year's</span> <span class="w"><em>Eve</em></span></h1>
     <p class="when up" style="animation-delay:.45s"><b style="white-space:nowrap">Thursday 31 December ·</b> <span style="white-space:nowrap">8:30 PM till late</span></p>
     <p class="sr" role="timer" id="cdtxt"></p>
@@ -196,7 +195,7 @@ html:not(.js) .tap{display:none}
       </div>
       <div class="g wide rv"><small>When</small><b>Thursday 31 December</b><p>8:30 PM till late. Countdown together at midnight.</p></div>
       <div class="g wide rv"><small>Where</small><b>Villa Zeinoun, Baabdat</b><p>In the Metn hills above Beirut. <a href="https://www.google.com/maps/dir/?api=1&destination=33.8811076,35.6651658&destination_place_id=ChIJ6Y55kvU5HxURnpVFkWdc89A" target="_blank" rel="noopener">Get directions</a></p></div>
-      <div class="g wide price rv"><small>Ticket</small><b>$100</b><p>Per person, everything included. Pay by Whish or WhatsApp us. <a href="#reserve">How to reserve</a></p></div>
+      <div class="g wide price rv"><small>Ticket</small><b>$100</b><p>Per person, everything included. A private party with limited places: confirm your name on WhatsApp first. <a href="#reserve">How to reserve</a></p></div>
       <div class="g wide rv"><small>Bring</small><b>A warm coat</b><p>Mountain nights are cold on the terrace.</p></div>
       <div class="g map rv"><iframe title="Map of Villa Zeinoun" src="https://maps.google.com/maps?q=Zeinoun%20Villa%20%4033.8811076,35.6651658&amp;ll=33.8811076,35.6651658&amp;z=14&amp;hl=en&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe><a class="mapgo" href="https://www.google.com/maps/dir/?api=1&amp;destination=33.8811076,35.6651658&amp;destination_place_id=ChIJ6Y55kvU5HxURnpVFkWdc89A" target="_blank" rel="noopener">Open in Google Maps</a></div>
     </div>
@@ -316,19 +315,19 @@ html:not(.js) #count{height:auto}html:not(.js) #count .stage{height:70svh}html:n
   <div class="wrap rs">
     <div>
       <p class="lbl">Reserve</p>
-      <h2>Places are <em>limited</em></h2>
-      <p class="mute" style="margin:14px 0 0;color:var(--mute)">Reserve early: the list closes when it's full.</p>
+      <h2>A private <em>party</em></h2>
+      <p class="mute" style="margin:14px 0 0;color:var(--mute)">Places are limited and every name is confirmed with us before payment, so we know exactly who's coming.</p>
       <ol class="steps">
-        <li><div><b>Pay by Whish or WhatsApp us</b><p>$100 per person by Whish, or message the same number on WhatsApp to book.</p></div></li>
-        <li><div><b>Add your names</b><p>Write every guest's name in the Whish note.</p></div></li>
-        <li><div><b>You're on the list</b><p>Whish sends your confirmation. See you on the 31st.</p></div></li>
+        <li><div><b>Say hello on WhatsApp first</b><p>Send us your name, and your guests' names, so we can confirm your places before you pay.</p></div></li>
+        <li><div><b>Pay by Whish</b><p>$100 per person to 71 907 240.</p></div></li>
+        <li><div><b>Send us your Whish confirmation</b><p>Share the payment confirmation on WhatsApp at 71 907 240, and you're on the list.</p></div></li>
       </ol>
     </div>
     <div class="ticket">
       <div class="tk-h">New Year's Eve · 31.12</div>
       <div class="total"><span>Per person</span><b>$100</b></div>
       <div class="tnum">Whish and WhatsApp<strong>71 907 240</strong></div>
-      <div class="tkb"><button class="btn" id="copy" type="button">Copy number</button><a class="btn ghost" href="https://wa.me/96171907240?text=Hi%2C%20I%27d%20like%20to%20book%20for%20New%20Year%27s%20Eve." target="_blank" rel="noopener">WhatsApp</a></div>
+      <div class="tkb"><a class="btn" href="https://wa.me/96171907240?text=Hi%2C%20I%27d%20like%20to%20join%20New%20Year%27s%20Eve%20at%20Villa%20Zeinoun.%20Names%3A%20" target="_blank" rel="noopener">WhatsApp</a><button class="btn ghost" id="copy" type="button">Copy number</button></div>
       <div id="copied" aria-live="polite"></div>
     </div>
   </div>
