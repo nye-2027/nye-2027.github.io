@@ -164,6 +164,9 @@ html{scroll-padding-bottom:var(--tb)}
 .g.wide{grid-column:span 2}
 .g.map{grid-column:1/-1;padding:0;height:clamp(240px,34vw,340px)}
 .g.map iframe{width:100%;height:100%;border:0;display:block;filter:invert(.92) hue-rotate(180deg) saturate(.6) brightness(.95)}
+.g.map.nomap{display:grid;place-items:center;text-align:center;background:radial-gradient(60% 80% at 50% 40%,#2a0c19,#110c0f)}
+.g.map.nomap p{margin:0 0 16px;color:var(--ink);font:400 26px "Bodoni Moda",serif}
+.g.map.nomap .mapgo{position:static}
 .g.map .mapgo{position:absolute;right:12px;bottom:12px;padding:10px 16px;border-radius:999px;background:var(--ruby);color:#fff;border:0;font-size:14px}
 .g.price b{font-size:clamp(44px,5vw,60px);color:var(--blush)}
 .inc{grid-column:1/-1;margin-bottom:4px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -603,6 +606,12 @@ footer b{display:block;font:italic 400 clamp(34px,5vw,52px)/1.1 "Bodoni Moda",se
   const gl = $('glance');
   [...gl.querySelectorAll('.rv')].forEach((el, i) => { el.style.transitionDelay = (i * 0.06) + 's'; });
   new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { gl.classList.add('in'); ob.disconnect(); setTimeout(() => gl.querySelectorAll('.rv').forEach(el => { el.style.transitionDelay = ''; }), 1600); } }, {threshold: .15}).observe(gl);
+
+  // Map: only frame it on the real site; elsewhere show a clean card
+  if (!/github\.io$/.test(location.hostname)) {
+    const m = document.querySelector('.g.map'), f = m && m.querySelector('iframe');
+    if (f) { f.remove(); m.classList.add('nomap'); m.insertAdjacentHTML('afterbegin', '<div><p>Villa Zeinoun, Baabdat</p></div>'); m.firstElementChild.appendChild(m.querySelector('.mapgo')); }
+  }
 
   // Toolbar: highlight the section on screen
   const tbl = [...document.querySelectorAll('#tb a')];
